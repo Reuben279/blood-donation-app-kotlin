@@ -1,0 +1,5 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/action_english" android:title="@string/menu_english" />
+    <item android:id="@+id/action_amharic" android:title="@string/menu_amharic" />
+    <item android:id="@+id/action_reset" android:title="@string/menu_reset" />
+</menu>

@@ -1,0 +1,67 @@
+<resources>
+    <string name="app_name">የደም ለጋሽ ምዝገባ</string>
+    <string name="title">ደም ለጋሽ ይሁኑ</string>
+    <string name="section_donation">የልገሳ ዝርዝር</string>
+    <string name="hint_name">ሙሉ ስም</string>
+    <string name="hint_phone">ስልክ ቁጥር</string>
+    <string name="gender">ጾታ</string>
+    <string name="male">ወንድ</string>
+    <string name="female">ሴት</string>
+    <string name="blood_type">የደም ዓይነት</string>
+    <string name="donation_date">የሚለግሱበት ቀን</string>
+    <string name="pick_date">ቀን ይምረጡ</string>
+    <string name="photo">ፎቶ (ለአማራጮች ተጭነው ይያዙ)</string>
+    <string name="pick_legacy">ከጋለሪ፡ startActivityForResult</string>
+    <string name="pick_modern">ከጋለሪ፡ Activity Result API</string>
+    <string name="health_weight">ክብደቴ ከ50 ኪ.ግ በላይ ነው</string>
+    <string name="health_good">ዛሬ ጤናማ ነኝ</string>
+    <string name="emergency">ለአስቸኳይ ጥሪ ዝግጁ ነኝ</string>
+    <string name="centers">ተመራጭ የልገሳ ጣቢያዎች (ለተጨማሪ ተጭነው ይያዙ)</string>
+    <string name="more">ተጨማሪ…</string>
+    <string name="submit">አስገባ</string>
+    <string name="err_name">እባክዎ ስምዎን ያስገቡ</string>
+        <string name="phone_hint_start">በ09፣ 07 ወይም +251 ይጀምሩ</string>
+    <string name="carrier_ethio">ኢትዮ ቴሌኮም</string>
+    <string name="carrier_safaricom">ሳፋሪኮም ኢትዮጵያ</string>
+    <string name="phone_progress">%1$s · %2$d/9 ዲጂት</string>
+    <string name="phone_ok">%1$s · ቁጥሩ ተሟልቷል</string>
+    <string name="err_phone">ትክክለኛ የኢትዮጵያ ስልክ ቁጥር ያስገቡ፣ ለምሳሌ 0911223344 ወይም +251911223344</string>
+    <string name="err_date">እባክዎ ቀን ይምረጡ</string>
+
+    <string name="menu_english">English</string>
+    <string name="menu_amharic">አማርኛ</string>
+    <string name="menu_reset">ቅጹን አጽዳ</string>
+    <string name="menu_compat">የደም ተኳሃኝነት</string>
+    <string name="menu_tips">የልገሳ ምክሮች</string>
+    <string name="menu_remove_photo">ፎቶ አስወግድ</string>
+    <string name="menu_choose_again">ሌላ ፎቶ ምረጥ</string>
+    <string name="cab_select_all">ሁሉንም ምረጥ</string>
+    <string name="cab_clear">አጽዳ</string>
+    <string name="cab_title">%d ተመርጧል</string>
+    <string name="compat_text">O- ለሁሉም መስጠት ይችላል። AB+ ከሁሉም መቀበል ይችላል። ተመሳሳይ ዓይነት ሁልጊዜ ተኳሃኝ ነው።</string>
+    <string name="tips_text">ከመለገስዎ በፊት ውሃ ይጠጡ፣ በደንብ ይመገቡ እና ያርፉ። የፎቶ መታወቂያ ይዘው ይምጡ።</string>
+    <string name="ok">እሺ</string>
+
+    <string-array name="center_names">
+        <item>ጥቁር አንበሳ ሆስፒታል</item>
+        <item>ቅዱስ ጳውሎስ ሆስፒታል</item>
+        <item>የካቲት 12 ሆስፒታል</item>
+        <item>የኢትዮጵያ ቀይ መስቀል ማኅበር</item>
+        <item>ዘውዲቱ መታሰቢያ ሆስፒታል</item>
+    </string-array>
+
+    <string name="share">አጋራ</string>
+    <string name="share_header">የደም ለጋሽ ሆኜ ተመዝግቤያለሁ፦</string>
+    <string name="result_title">የተመዘገበ መረጃ</string>
+    <string name="row_name">ሙሉ ስም፡ %1$s</string>
+    <string name="row_phone">ስልክ፡ %1$s</string>
+    <string name="row_gender">ጾታ፡ %1$s</string>
+    <string name="row_blood">የደም ዓይነት፡ %1$s</string>
+    <string name="row_date">የልገሳ ቀን፡ %1$s</string>
+    <string name="row_health">ጤና፡ %1$s</string>
+    <string name="row_emergency">አስቸኳይ ጥሪ፡ %1$s</string>
+    <string name="row_centers">ጣቢያዎች፡ %1$s</string>
+    <string name="yes">አዎ</string>
+    <string name="no">አይደለም</string>
+    <string name="none">የለም</string>
+</resources>

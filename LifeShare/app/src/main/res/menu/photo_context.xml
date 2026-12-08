@@ -1,0 +1,4 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/ctx_choose" android:title="@string/menu_choose_again" />
+    <item android:id="@+id/ctx_remove" android:title="@string/menu_remove_photo" />
+</menu>

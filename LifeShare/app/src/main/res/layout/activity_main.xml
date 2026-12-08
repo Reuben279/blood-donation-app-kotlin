@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:fitsSystemWindows="true"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="14dp">
+
+    <!-- Personal -->
+    <LinearLayout style="@style/Card">
+        <TextView style="@style/CardTitle" android:text="@string/title" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layoutName" style="@style/Field"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/hint_name">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etName" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="textPersonName" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layoutPhone" style="@style/Field"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/hint_phone">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPhone" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="phone" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView style="@style/Label" android:text="@string/gender" />
+        <RadioGroup android:id="@+id/rgGender" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:padding="4dp" android:background="@drawable/bg_segment">
+            <RadioButton android:id="@+id/rbMale" style="@style/Pill" android:text="@string/male" android:checked="true" />
+            <RadioButton android:id="@+id/rbFemale" style="@style/Pill" android:text="@string/female" />
+        </RadioGroup>
+    </LinearLayout>
+
+    <!-- Donation -->
+    <LinearLayout style="@style/Card">
+        <TextView style="@style/CardTitle" android:text="@string/section_donation" />
+
+        <TextView style="@style/Label" android:text="@string/blood_type" android:layout_marginTop="0dp" />
+        <Spinner android:id="@+id/spBlood" android:layout_width="match_parent" android:layout_height="52dp"
+            android:background="@drawable/bg_field" android:paddingStart="8dp" />
+
+        <TextView style="@style/Label" android:text="@string/donation_date" />
+        <Button android:id="@+id/btnDate" style="@style/BtnSecondary"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/pick_date" />
+
+        <TextView style="@style/Label" android:text="@string/centers" />
+        <ListView android:id="@+id/lvCenters" android:layout_width="match_parent" android:layout_height="260dp"
+            android:nestedScrollingEnabled="true" android:divider="@color/stroke" android:dividerHeight="1dp" />
+    </LinearLayout>
+
+    <!-- Photo -->
+    <LinearLayout style="@style/Card">
+        <TextView style="@style/CardTitle" android:text="@string/photo" />
+        <ImageView android:id="@+id/imgPhoto" android:layout_width="match_parent" android:layout_height="170dp"
+            android:scaleType="fitCenter" android:padding="60dp" android:background="@drawable/bg_photo"
+            android:src="@android:drawable/ic_menu_gallery" android:contentDescription="@string/photo" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="12dp">
+            <Button android:id="@+id/btnPickLegacy" style="@style/BtnSecondary"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="@string/pick_legacy" android:textSize="11sp" />
+            <Button android:id="@+id/btnPickModern" style="@style/BtnSecondary"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginStart="8dp" android:text="@string/pick_modern" android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Health -->
+    <LinearLayout style="@style/Card">
+        <CheckBox android:id="@+id/cbWeight" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/health_weight" android:textColor="@color/text" />
+        <CheckBox android:id="@+id/cbHealthy" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/health_good" android:textColor="@color/text" />
+        <Switch android:id="@+id/swEmergency" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/emergency" android:textColor="@color/text" android:minHeight="52dp" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <Button android:id="@+id/btnMore" style="@style/BtnSecondary"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="@string/more" />
+        <Button android:id="@+id/btnSubmit" style="@style/BtnPrimary"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginStart="10dp" android:text="@string/submit" />
+    </LinearLayout>
+</LinearLayout>
+</ScrollView>

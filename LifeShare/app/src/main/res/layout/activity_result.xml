@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fitsSystemWindows="true"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="14dp">
+    <LinearLayout style="@style/Card">
+        <ImageView android:id="@+id/imgResult" android:layout_width="match_parent" android:layout_height="200dp"
+            android:scaleType="fitCenter" android:padding="60dp" android:background="@drawable/bg_photo"
+            android:src="@android:drawable/ic_menu_gallery" android:contentDescription="@string/photo" />
+        <TextView android:id="@+id/tvName" style="@style/Row" android:textStyle="bold" android:textSize="20sp" />
+    </LinearLayout>
+    <LinearLayout style="@style/Card">
+        <TextView android:id="@+id/tvPhone" style="@style/Row" />
+        <TextView android:id="@+id/tvGender" style="@style/Row" />
+        <TextView android:id="@+id/tvBlood" style="@style/Row" />
+        <TextView android:id="@+id/tvDate" style="@style/Row" />
+        <TextView android:id="@+id/tvHealth" style="@style/Row" />
+        <TextView android:id="@+id/tvEmergency" style="@style/Row" />
+        <TextView android:id="@+id/tvCenters" style="@style/Row" />
+    </LinearLayout>
+    <Button android:id="@+id/btnShare" style="@style/BtnPrimary"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/share" />
+</LinearLayout>
+</ScrollView>

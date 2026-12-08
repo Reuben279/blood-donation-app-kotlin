@@ -1,0 +1,67 @@
+<resources>
+    <string name="app_name">Blood Donor Registration</string>
+    <string name="title">Become a blood donor</string>
+    <string name="section_donation">Donation details</string>
+    <string name="hint_name">Full name</string>
+    <string name="hint_phone">Phone number</string>
+    <string name="gender">Gender</string>
+    <string name="male">Male</string>
+    <string name="female">Female</string>
+    <string name="blood_type">Blood type</string>
+    <string name="donation_date">Preferred donation date</string>
+    <string name="pick_date">Pick a date</string>
+    <string name="photo">Photo (long-press for options)</string>
+    <string name="pick_legacy">Gallery: startActivityForResult</string>
+    <string name="pick_modern">Gallery: Activity Result API</string>
+    <string name="health_weight">I weigh more than 50 kg</string>
+    <string name="health_good">I feel healthy today</string>
+    <string name="emergency">Available for emergency calls</string>
+    <string name="centers">Preferred donation centers (long-press for actions)</string>
+    <string name="more">More…</string>
+    <string name="submit">Submit</string>
+    <string name="err_name">Please enter your name</string>
+        <string name="phone_hint_start">Start with 09, 07 or +251</string>
+    <string name="carrier_ethio">Ethio Telecom</string>
+    <string name="carrier_safaricom">Safaricom Ethiopia</string>
+    <string name="phone_progress">%1$s · %2$d/9 digits</string>
+    <string name="phone_ok">%1$s · number complete</string>
+    <string name="err_phone">Enter a valid Ethiopian number, e.g. 0911223344 or +251911223344</string>
+    <string name="err_date">Please pick a date</string>
+
+    <string name="menu_english">English</string>
+    <string name="menu_amharic">አማርኛ</string>
+    <string name="menu_reset">Reset form</string>
+    <string name="menu_compat">Blood compatibility</string>
+    <string name="menu_tips">Donation tips</string>
+    <string name="menu_remove_photo">Remove photo</string>
+    <string name="menu_choose_again">Choose another photo</string>
+    <string name="cab_select_all">Select all</string>
+    <string name="cab_clear">Clear</string>
+    <string name="cab_title">%d selected</string>
+    <string name="compat_text">O- can give to everyone. AB+ can receive from everyone. Same type is always compatible.</string>
+    <string name="tips_text">Drink water, eat well, and rest before donating. Bring a photo ID.</string>
+    <string name="ok">OK</string>
+
+    <string-array name="center_names">
+        <item>Black Lion Hospital</item>
+        <item>St. Paul\'s Hospital</item>
+        <item>Yekatit 12 Hospital</item>
+        <item>Ethiopian Red Cross Society</item>
+        <item>Zewditu Memorial Hospital</item>
+    </string-array>
+
+    <string name="share">Share</string>
+    <string name="share_header">I registered as a blood donor:</string>
+    <string name="result_title">Submitted information</string>
+    <string name="row_name">Full name: %1$s</string>
+    <string name="row_phone">Phone: %1$s</string>
+    <string name="row_gender">Gender: %1$s</string>
+    <string name="row_blood">Blood type: %1$s</string>
+    <string name="row_date">Donation date: %1$s</string>
+    <string name="row_health">Health: %1$s</string>
+    <string name="row_emergency">Emergency calls: %1$s</string>
+    <string name="row_centers">Centers: %1$s</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="none">None</string>
+</resources>

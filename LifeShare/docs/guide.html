@@ -1,0 +1,172 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Android Form App – Component Guide</title>
+<style>
+@page{size:A4;margin:18mm 16mm}
+body{font:11pt/1.5 -apple-system,Helvetica,Arial,sans-serif;color:#1c1c1c}
+h1{font-size:24pt;margin:0 0 4px}h2{font-size:15pt;margin:26px 0 6px;padding-top:8px;border-top:2px solid #6C63F5;page-break-after:avoid}
+h3{font-size:11.5pt;margin:14px 0 4px;page-break-after:avoid}
+.sub{color:#666;margin-bottom:18px}
+pre{background:#f3f3f6;border-left:3px solid #6C63F5;padding:8px 10px;font:8.8pt/1.4 Menlo,monospace;white-space:pre-wrap;page-break-inside:avoid;margin:6px 0}
+code{font:9.5pt Menlo,monospace;background:#f3f3f6;padding:0 3px;border-radius:3px}
+table{border-collapse:collapse;width:100%;margin:8px 0;page-break-inside:avoid}
+td,th{border:1px solid #ccc;padding:5px 8px;text-align:left;vertical-align:top;font-size:10pt}th{background:#ececf8}
+.tip{background:#fff7e0;border-left:3px solid #e0a800;padding:8px 10px;margin:10px 0}
+</style></head><body>
+
+<h1>Android Form App: What Each Component Does</h1>
+<div class="sub">A study guide for the MAD individual assignment. Examples come from a working blood-donor registration app (Kotlin, View Binding, Material 3).</div>
+
+<div class="tip"><b>Important:</b> the assignment requires every student to choose their <b>own original scenario</b> (hospital intake, job application, event booking…). Use this guide to understand the techniques, then build your own form with your own fields and layout. Copied layouts are not accepted.</div>
+
+<h2>1. Project map</h2>
+<table><tr><th>File</th><th>Purpose</th></tr>
+<tr><td><code>MainActivity.kt</code></td><td>The form screen: all widgets, menus, validation, image picking.</td></tr>
+<tr><td><code>ResultActivity.kt</code></td><td>Second screen: shows submitted values and shares them.</td></tr>
+<tr><td><code>res/layout/activity_main.xml</code></td><td>Form UI. <code>activity_result.xml</code> is the second screen's UI.</td></tr>
+<tr><td><code>res/values/strings.xml</code> and <code>values-am/strings.xml</code></td><td>English and Amharic text.</td></tr>
+<tr><td><code>res/menu/*.xml</code></td><td>Options, context, popup and action-bar menus.</td></tr>
+<tr><td><code>AndroidManifest.xml</code></td><td>Declares activities and the locale-saving service.</td></tr>
+<tr><td><code>app/build.gradle.kts</code></td><td>Turns on View Binding (<code>buildFeatures { viewBinding = true }</code>).</td></tr></table>
+
+<h2>2. View Binding</h2>
+<p>Instead of <code>findViewById</code>, Gradle generates a class per layout (<code>activity_main.xml</code> becomes <code>ActivityMainBinding</code>) with one typed field per view id (<code>@+id/etName</code> becomes <code>b.etName</code>). It is null-safe and type-safe, so there are no casts and no crashes from wrong ids.</p>
+<pre>private lateinit var b: ActivityMainBinding
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    b = ActivityMainBinding.inflate(layoutInflater)
+    setContentView(b.root)
+    b.btnSubmit.setOnClickListener { submit() }
+}</pre>
+
+<h2>3. The form widgets</h2>
+<table><tr><th>Widget</th><th>Use</th><th>Read the value</th></tr>
+<tr><td><code>TextInputLayout</code> + <code>TextInputEditText</code></td><td>Text field with floating hint and built-in error text.</td><td><code>b.etName.text.toString()</code></td></tr>
+<tr><td><code>RadioGroup</code> + <code>RadioButton</code></td><td>Pick exactly one (gender).</td><td><code>b.rbMale.isChecked</code></td></tr>
+<tr><td><code>Spinner</code></td><td>Dropdown list (blood type). Needs an adapter.</td><td><code>b.spBlood.selectedItem</code></td></tr>
+<tr><td><code>CheckBox</code></td><td>Independent yes/no options.</td><td><code>b.cbWeight.isChecked</code></td></tr>
+<tr><td><code>Switch</code></td><td>On/off setting.</td><td><code>b.swEmergency.isChecked</code></td></tr>
+<tr><td><code>Button</code></td><td>Triggers an action via <code>setOnClickListener</code>.</td><td>n/a</td></tr>
+<tr><td><code>ImageView</code></td><td>Shows the chosen photo.</td><td><code>setImageURI(uri)</code></td></tr>
+<tr><td><code>ListView</code></td><td>Scrollable list, here with checkable rows.</td><td>see section 10</td></tr></table>
+<p>The form sits inside a <code>ScrollView</code> so it scrolls on small screens. Each section is a styled card (rounded background in <code>drawable/bg_card.xml</code>).</p>
+
+<h2>4. Date Picker Dialog</h2>
+<p><code>DatePickerDialog</code> is a system dialog. You give it a callback that receives year, month (0-based!) and day, and the starting date to show.</p>
+<pre>DatePickerDialog(this, { _, y, m, d ->
+    dateMillis = Calendar.getInstance().apply { set(y, m, d, 0, 0, 0) }.timeInMillis
+    showDate()
+}, year, month, day).apply {
+    datePicker.minDate = System.currentTimeMillis() - 1000   // no past dates
+}.show()</pre>
+<p>The chosen date is stored as milliseconds (<code>dateMillis</code>) and formatted for display with <code>DateFormat.getDateInstance()</code>, which formats in the active language.</p>
+
+<h2>5. Picking an image: two ways (know the difference!)</h2>
+<h3>A) Legacy: <code>startActivityForResult</code></h3>
+<pre>startActivityForResult(
+    Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI), REQ_PICK)
+
+override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+    super.onActivityResult(requestCode, resultCode, data)
+    if (requestCode == REQ_PICK &amp;&amp; resultCode == RESULT_OK) setPhoto(data?.data)
+}</pre>
+<h3>B) Modern: Activity Result API</h3>
+<pre>private val pickModern =
+    registerForActivityResult(ActivityResultContracts.GetContent()) { uri -> setPhoto(uri) }
+
+b.btnPickModern.setOnClickListener { pickModern.launch("image/*") }</pre>
+<table><tr><th></th><th>startActivityForResult</th><th>Activity Result API</th></tr>
+<tr><td>Status</td><td>Deprecated</td><td>Recommended</td></tr>
+<tr><td>Result delivery</td><td>One shared <code>onActivityResult</code> method</td><td>A lambda next to the launcher</td></tr>
+<tr><td>Matching request to result</td><td>Manual request codes (<code>REQ_PICK</code>)</td><td>Automatic, no codes</td></tr>
+<tr><td>Type safety</td><td>Untyped <code>Intent</code> you must unpack</td><td>Typed contract (<code>GetContent</code> returns a <code>Uri?</code>)</td></tr>
+<tr><td>Registration</td><td>Called any time</td><td>Registered before the Activity is STARTED (property or <code>onCreate</code>)</td></tr>
+<tr><td>Process death / rotation</td><td>Easy to mishandle</td><td>Lifecycle-aware, survives recreation</td></tr>
+<tr><td>Testing</td><td>Hard to fake</td><td>Contracts can be replaced in tests</td></tr></table>
+
+<h2>6. Multi-language (English and Amharic), switching at runtime</h2>
+<ol>
+<li>Put Amharic strings in <code>res/values-am/strings.xml</code>, using the same names as <code>values/strings.xml</code>. Android picks the folder that matches the locale. Always use <code>@string/…</code> in layouts and <code>getString()</code> in code. Never hard-code text.</li>
+<li>Switch language while the app is running:
+<pre>AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("am"))</pre>
+This recreates the Activity in the new language, and the choice is remembered.</li>
+<li>For Android versions below 13 to remember the choice, add this service to the manifest:
+<pre>&lt;service android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+         android:enabled="false" android:exported="false"&gt;
+    &lt;meta-data android:name="autoStoreLocales" android:value="true" /&gt;
+&lt;/service&gt;</pre></li></ol>
+<p>Lists work the same way: <code>&lt;string-array name="center_names"&gt;</code> exists in both language files.</p>
+
+<h2>7. Passing data to the second Activity</h2>
+<p>Put each value into the <code>Intent</code> as an extra with a key, and read it back on the other side.</p>
+<pre>// MainActivity
+startActivity(Intent(this, ResultActivity::class.java)
+    .putExtra("name", name)
+    .putExtra("emergency", b.swEmergency.isChecked)
+    .putStringArrayListExtra("centers", ArrayList(selectedCenters)))
+
+// ResultActivity
+val name = intent.getStringExtra("name")
+val emergency = intent.getBooleanExtra("emergency", false)</pre>
+<p><b>The photo</b> is not copied. Only its <code>Uri</code> is passed (<code>intent.setData(uri)</code>) together with <code>FLAG_GRANT_READ_URI_PERMISSION</code>, which lets the second screen read the file the gallery gave us.</p>
+
+<h2>8. Surviving screen rotation (lifecycle)</h2>
+<p>Rotating the phone destroys and recreates the Activity. Two things keep the data:</p>
+<ul>
+<li><b>Automatic:</b> views that have an <code>android:id</code> (text fields, radio buttons, checkboxes, switch, spinner, ListView selection) save and restore their own state.</li>
+<li><b>Manual:</b> anything you keep in variables must be saved in <code>onSaveInstanceState</code> and restored in <code>onCreate</code>:</li></ul>
+<pre>override fun onSaveInstanceState(outState: Bundle) {
+    super.onSaveInstanceState(outState)
+    outState.putString("photo", photoUri?.toString())
+    outState.putLong("date", dateMillis)
+}
+// in onCreate: photoUri = savedInstanceState?.getString("photo")?.let(Uri::parse)</pre>
+<p>Test it: fill the form, rotate the device, and nothing should disappear.</p>
+
+<h2>9. Menus</h2>
+<table><tr><th>Menu</th><th>How it is triggered</th><th>Key code</th></tr>
+<tr><td><b>Options menu</b></td><td>⋮ icon in the action bar</td><td><code>onCreateOptionsMenu</code> inflates <code>R.menu.main_menu</code>; <code>onOptionsItemSelected</code> handles clicks (language, reset).</td></tr>
+<tr><td><b>Floating context menu</b></td><td>Long-press a registered view (the photo)</td><td><code>registerForContextMenu(view)</code>, <code>onCreateContextMenu</code>, <code>onContextItemSelected</code>.</td></tr>
+<tr><td><b>Popup menu</b></td><td>Click on a button; menu appears anchored to it</td><td><code>PopupMenu(this, anchor)</code>, then <code>inflate</code> and <code>setOnMenuItemClickListener</code>, then <code>show()</code>.</td></tr>
+<tr><td><b>Contextual Action Bar</b> (bonus)</td><td>Long-press a list item; the action bar changes into a selection bar</td><td><code>startSupportActionMode(callback)</code> with an <code>ActionMode.Callback</code> (create, click, destroy).</td></tr></table>
+<p>Each menu is an XML file in <code>res/menu/</code> listing <code>&lt;item android:id=… android:title=…/&gt;</code> entries.</p>
+
+<h2>10. ListView and Adapter</h2>
+<p>A <code>ListView</code> does not hold data itself. An <b>Adapter</b> turns your data into row views, and the ListView recycles them as you scroll.</p>
+<pre>b.lvCenters.choiceMode = AbsListView.CHOICE_MODE_MULTIPLE
+b.lvCenters.adapter = ArrayAdapter(this,
+    android.R.layout.simple_list_item_multiple_choice,
+    resources.getStringArray(R.array.center_names))
+
+// which rows are ticked?
+val picked = names.filterIndexed { i, _ -> b.lvCenters.isItemChecked(i) }</pre>
+<p>Because the ListView sits inside a <code>ScrollView</code>, it has a fixed height and requests the touch events so both can scroll.</p>
+
+<h2>11. Ethiopian phone number validation</h2>
+<p>Two layers, so the user is guided as they type and cannot submit bad data:</p>
+<ol><li><b>InputFilter</b> runs on every keystroke or paste. It rejects any character that would make the text <i>not a valid prefix</i> of a real number, which also caps the length.
+<pre>private val PHONE_PREFIX = Regex(
+  "^(?:|\\+|\\+2|\\+25|\\+251(?:[79]\\d{0,8})?|2|25|251(?:[79]\\d{0,8})?|0(?:[79]\\d{0,8})?)$")
+b.etPhone.filters = arrayOf(phoneFilter)</pre></li>
+<li><b>Final check on submit</b> with the full pattern <code>^(\+251|251|0)[79]\d{8}$</code>.</li></ol>
+<p>A helper line under the field shows the detected carrier (9 after the prefix: Ethio Telecom; 7: Safaricom) and a digit counter. Errors are cleared as soon as the user types, using a <code>TextWatcher</code>.</p>
+
+<h2>12. Share (after submission)</h2>
+<p>An implicit <code>ACTION_SEND</code> intent lets the user choose any app (Telegram, WhatsApp, e-mail…) to send the summary.</p>
+<pre>val send = Intent(Intent.ACTION_SEND)
+    .putExtra(Intent.EXTRA_TEXT, summaryText)
+    .setType("text/plain")
+startActivity(Intent.createChooser(send, "Share"))</pre>
+<p>If a photo exists the type becomes <code>image/*</code> and the photo <code>Uri</code> is added as <code>EXTRA_STREAM</code> with the read-permission flag.</p>
+
+<h2>13. Checklist against the assignment</h2>
+<table><tr><th>Requirement</th><th>Where</th></tr>
+<tr><td>Original scenario</td><td>Choose your own!</td></tr>
+<tr><td>Gallery image: both APIs, know the difference</td><td>Section 5</td></tr>
+<tr><td>Date Picker Dialog</td><td>Section 4</td></tr>
+<tr><td>Amharic and English, dynamic switch</td><td>Section 6</td></tr>
+<tr><td>Values shown in a second Activity</td><td>Section 7</td></tr>
+<tr><td>Rotation without data loss</td><td>Section 8</td></tr>
+<tr><td>Options, Context, Popup menus (+ CAB bonus)</td><td>Section 9</td></tr>
+<tr><td>View Binding</td><td>Section 2</td></tr>
+<tr><td>ListView with an Adapter</td><td>Section 10</td></tr></table>
+<p><b>Run it:</b> open the project folder in Android Studio and press Run, or use <code>./gradlew assembleDebug</code> and install <code>app/build/outputs/apk/debug/app-debug.apk</code>.</p>
+</body></html>
